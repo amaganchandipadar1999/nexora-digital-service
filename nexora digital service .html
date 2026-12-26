@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Social Media Services</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090511;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:38px 12px;
+ background:linear-gradient(135deg,#19002d,#6500a8,#b52cff);
+ border-bottom:2px solid #e7a0ff;
+}
+header h1{
+ font-size:25px;
+ margin:0;
+ text-shadow:0 0 15px #ed9cff;
+}
+header p{color:#f0d5ff}
+.tag{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px solid #edb2ff;
+ border-radius:30px;
+ font-size:12px;
+ background:#ffffff18;
+}
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:15px;
+}
+.searchbox{
+ margin:20px 0;
+}
+.searchbox input{
+ width:100%;
+ padding:16px;
+ border:1px solid #a54bd3;
+ background:#1b1028;
+ border-radius:12px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+.searchbox input:focus{
+ box-shadow:0 0 14px #a34bd1;
+}
+.heading{
+ color:#e5a0ff;
+ margin:25px 0 13px;
+}
+.platform-buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.platform-btn{
+ background:#21132f;
+ border:1px solid #663483;
+ border-radius:13px;
+ padding:15px 5px;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.platform-btn span{
+ display:block;
+ font-size:25px;
+ margin-bottom:7px;
+}
+.platform-btn.active{
+ background:linear-gradient(135deg,#7620ad,#bd3ef0);
+ border-color:#f0aaff;
+ box-shadow:0 0 13px #a52de566;
+}
+.all-btn{
+ grid-column:span 3;
+ background:#38204c;
+}
+#resultText{
+ color:#d5b5e8;
+ font-size:13px;
+ margin:15px 0;
+}
+.platform{
+ background:linear-gradient(145deg,#1c102b,#100919);
+ border:1px solid #63357d;
+ border-radius:16px;
+ padding:16px;
+ margin:20px 0;
+ box-shadow:0 5px 22px #9d32c526;
+}
+.platform h2{
+ color:#e5a0ff;
+ border-bottom:1px solid #59336e;
+ padding-bottom:13px;
+}
+.service{
+ background:#251632;
+ border:1px solid #4c3060;
+ border-radius:12px;
+ padding:13px;
+ margin:13px 0;
+}
+.service h3{
+ color:#ffd783;
+ margin:0 0 12px;
+}
+.price{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:11px 2px;
+ border-bottom:1px solid #493452;
+ font-size:14px;
+}
+.price:last-child{border:0}
+.order{
+ text-decoration:none;
+ color:white;
+ background:linear-gradient(90deg,#8125c2,#c34aff);
+ padding:8px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+.empty{
+ text-align:center;
+ padding:25px;
+ color:#d5b5e8;
+}
+.contact{
+ text-align:center;
+ background:linear-gradient(135deg,#32134b,#180b25);
+ border:1px solid #bb63e8;
+ border-radius:18px;
+ padding:25px 15px;
+ margin:25px 0;
+}
+.btn{
+ display:inline-block;
+ padding:13px 20px;
+ border-radius:30px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ margin:6px;
+}
+.whatsapp{background:#12b85b}
+.instagram{background:#d62976}
+.note{
+ color:#bbaac7;
+ font-size:12px;
+ line-height:1.7;
+}
+footer{
+ text-align:center;
+ padding:20px 10px;
+ color:#a99bae;
+ font-size:12px;
+}
+.hidden{display:none!important}
+@media(max-width:400px){
+ header h1{font-size:21px}
+ .platform{padding:12px}
+ .price{font-size:12px}
+ .order{padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💎 SOCIAL MEDIA SERVICES 💎</h1>
+<p>Premium Digital Services At Best Prices</p>
+<div class="tag">🔥 PREMIUM QUALITY • BEST PRICE 🔥</div>
+</header>
+
+<div class="container">
+
+<!-- SEARCH BAR -->
+<div class="searchbox">
+<input
+ id="search"
+ type="search"
+ placeholder="🔍 Search Facebook Likes, YouTube Views..."
+ oninput="render()">
+</div>
+
+<!-- PLATFORM BUTTONS -->
+<h3 class="heading">✨ SELECT YOUR PLATFORM</h3>
+
+<div class="platform-buttons">
+<button class="platform-btn all-btn active" onclick="selectPlatform('ALL',this)">
+🌟 ALL SERVICES
+</button>
+<button class="platform-btn" onclick="selectPlatform('FACEBOOK',this)">
+<span>📘</span>Facebook
+</button>
+<button class="platform-btn" onclick="selectPlatform('INSTAGRAM',this)">
+<span>📸</span>Instagram
+</button>
+<button class="platform-btn" onclick="selectPlatform('WHATSAPP',this)">
+<span>🟢</span>WhatsApp
+</button>
+<button class="platform-btn" onclick="selectPlatform('TELEGRAM',this)">
+<span>✈️</span>Telegram
+</button>
+<button class="platform-btn" onclick="selectPlatform('YOUTUBE',this)">
+<span>▶️</span>YouTube
+</button>
+<button class="platform-btn" onclick="selectPlatform('SPOTIFY',this)">
+<span>🎵</span>Spotify
+</button>
+<button class="platform-btn" onclick="selectPlatform('TWITTER',this)">
+<span>𝕏</span>Twitter
+</button>
+</div>
+
+<p id="resultText">Showing all available services</p>
+
+<!-- PRICE LIST -->
+<div id="services"></div>
+
+<!-- CONTACT -->
+<div class="contact">
+<h2>💎 CONTACT US</h2>
+<p>📸 Instagram: ama gan chandipadar</p>
+<p>📱 WhatsApp: 8598830072</p>
+
+<a class="btn whatsapp" href="https://wa.me/918598830072">
+📲 WHATSAPP ORDER
+</a>
+
+<a class="btn instagram" href="https://www.instagram.com/">
+📸 INSTAGRAM
+</a>
+
+<h3>💬 DM FOR CONTACT</h3>
+</div>
+
+</div>
+
+<footer>
+<p class="note">
+Note: Platform monetization and engagement are subject to each platform's rules. No guarantee of monetization from artificial engagement.
+</p>
+© 2026 SOCIAL MEDIA SERVICES
+</footer>
+
+<script>
+
+const data = [
+
+{
+id:"FACEBOOK",
+name:"📘 FACEBOOK SERVICES",
+services:[
+["👥 Followers",["500 – ₹30","1K – ₹60","5K – ₹245","10K – ₹550"]],
+["👁️ Views",["10K – ₹45","50K – ₹250","100K – ₹450"]],
+["👍 Page Likes",["1K – ₹39","10K – ₹399","500 – ₹20"]],
+["❤️ Post Likes",[
+"1K – ₹19 (Cheap Quality)",
+"1K – ₹39 (High Quality)",
+"10K – ₹189 (Cheap Quality)",
+"10K – ₹389 (High Quality)",
+"500 – ₹10 (Cheap Quality)",
+"500 – ₹20 (High Quality)"
+]],
+["💬 Comments",[
+"1K – ₹99 (Cheap Quality)",
+"1K – ₹149 (High Quality)",
+"10K – ₹990 (Cheap Quality)",
+"10K – ₹1490 (High Quality)",
+"500 – ₹50 (Cheap Quality)",
+"500 – ₹500 (High Quality)"
+]],
+["🔥 Reactions",["1K – ₹29","10K – ₹290","100K – ₹299"]]
+]
+},
+
+{
+id:"INSTAGRAM",
+name:"📸 INSTAGRAM SERVICES",
+services:[
+["👁️ Views",["1K – ₹1","10K – ₹5","50K – ₹25","100K – ₹50","1M – ₹300"]],
+["❤️ Likes",["500 – ₹25","1K – ₹45","5K – ₹155"]],
+["👥 High Quality Followers",["500 – ₹40","1K – ₹70","5K – ₹300"]],
+["🔄 Shares",["1K – ₹20","10K – ₹199","100K – ₹1999"]],
+["💬 Comments",["1K – ₹50","10K – ₹499","100K – ₹4999","500 – ₹25"]],
+["👀 Story Views",["1K – ₹10","10K – ₹99","500 – ₹5"]]
+]
+},
+
+{
+id:"WHATSAPP",
+name:"🟢 WHATSAPP SERVICES",
+services:[
+["👥 Followers",["200 – ₹50","500 – ₹150","1K – ₹250","5K – ₹600","10K – ₹1000"]],
+["📢 Channel Members",["100 – ₹19","1K – ₹199","10K – ₹1999"]]
+]
+},
+
+{
+id:"TELEGRAM",
+name:"✈️ TELEGRAM SERVICES",
+services:[
+["👥 Members",["100 – ₹35","200 – ₹55","500 – ₹125","1K – ₹255","5K – ₹650","10K – ₹1100"]],
+["👁️ Views",["1K – ₹29","10K – ₹299","100K – ₹2999"]],
+["🔥 Reactions",["1K – ₹9","10K – ₹99","100K – ₹99"]]
+]
+},
+
+{
+id:"YOUTUBE",
+name:"▶️ YOUTUBE SERVICES",
+services:[
+["⏱️ Watch Time",[
+"1K Watch Hours – ₹1499",
+"4K Watch Hours – ₹5999",
+"Full Monetization Service – ₹9999"
+]],
+["👥 Subscribers",["1K – ₹3999","10K – ₹39999","500 - 2000"]],
+["👤 Demo Subscribers",["500 – ₹13","1K – ₹25","10K – ₹249"]],
+["👁️ Views",["1K – ₹99","10K – ₹999","500 – ₹50"]],
+["❤️ Likes",["1K – ₹59","10K – ₹499","500 – ₹30"]],
+["🔴 Live Streaming Views",[
+"15 Minutes / 1K Views – ₹15",
+"30 Minutes / 1K Views – ₹29",
+"60 Minutes / 1K Views – ₹99"
+]],
+["🎬 Long Video Views (4–5 Minutes)",[
+"1K – ₹49","10K – ₹499","500 – ₹25"
+]],
+["⚡ Shorts Views",["1K – ₹69","10K – ₹690","100K – ₹6900"]]
+]
+},
+
+{
+id:"SPOTIFY",
+name:"🎵 SPOTIFY SERVICES",
+services:[
+["👥 Followers",["100 – ₹7","1K – ₹69","10K – ₹699"]],
+["🎧 Monthly Listeners",["1K – ₹249","10K – ₹2500","500 – ₹125"]],
+["▶️ Plays / Streams",["100 – ₹5","1K – ₹49","10K – ₹490"]],
+["💾 Saves",["100 – ₹4","1K – ₹15","10K – ₹149"]],
+["🎵 Playlist Followers",["100 – ₹6","1K – ₹59","10K – ₹599"]]
+]
+},
+
+{
+id:"TWITTER",
+name:"𝕏 TWITTER SERVICES",
+services:[]
+}
+
+];
+
+let selected="ALL";
+
+function selectPlatform(id,button){
+ selected=id;
+
+ document.querySelectorAll(".platform-btn").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ document.getElementById("search").value="";
+ render();
+}
+
+function render(){
+
+ const root=document.getElementById("services");
+ const query=document.getElementById("search").value.trim().toLowerCase();
+
+ root.innerHTML="";
+ let count=0;
+
+ data.forEach(platform=>{
+
+  if(selected!=="ALL" && selected!==platform.id)return;
+
+  const matchedServices=platform.services.filter(service=>{
+   const text=(platform.name+" "+service[0]+" "+service[1].join(" ")).toLowerCase();
+   return text.includes(query);
+  });
+
+  if(platform.services.length===0){
+   if(query==="" && (selected==="ALL" || selected===platform.id)){
+    const empty=document.createElement("div");
+    empty.className="platform";
+    empty.innerHTML="<h2>𝕏 TWITTER SERVICES</h2><p class='empty'>Twitter (X) price list coming soon.</p>";
+    root.appendChild(empty);
+   }
+   return;
+  }
+
+  if(matchedServices.length===0)return;
+
+  count+=matchedServices.length;
+
+  const section=document.createElement("section");
+  section.className="platform";
+
+  const title=document.createElement("h2");
+  title.textContent=platform.name;
+  section.appendChild(title);
+
+  matchedServices.forEach(service=>{
+
+   const box=document.createElement("div");
+   box.className="service";
+
+   const heading=document.createElement("h3");
+   heading.textContent=service[0];
+   box.appendChild(heading);
+
+   service[1].forEach(item=>{
+
+    const row=document.createElement("div");
+    row.className="price";
+
+    const label=document.createElement("span");
+    label.textContent=item;
+
+    const button=document.createElement("a");
+    button.className="order";
+    button.textContent="ORDER";
+    button.target="_blank";
+    button.rel="noopener";
+
+    button.href="https://wa.me/918598830072?text="+
+    encodeURIComponent(
+     "Hello! I want to order:\n"+
+     platform.name+"\n"+
+     service[0]+"\n"+
+     item
+    );
+
+    row.appendChild(label);
+    row.appendChild(button);
+    box.appendChild(row);
+   });
+
+   section.appendChild(box);
+  });
+
+  root.appendChild(section);
+
+ });
+
+ if(count===0 && !(selected==="TWITTER" && query==="")){
+  root.innerHTML="<div class='platform empty'>😔 No matching service found. Try another search.</div>";
+ }
+
+ if(selected==="ALL" && query===""){
+  document.getElementById("resultText").textContent=
+  "Showing all available services";
+ }else if(query!==""){
+  document.getElementById("resultText").textContent=
+  count+" matching service categories found";
+ }else{
+  document.getElementById("resultText").textContent=
+  "Showing "+selected+" services";
+ }
+}
+
+render();
+
+</script>
+</body>
+</html>
